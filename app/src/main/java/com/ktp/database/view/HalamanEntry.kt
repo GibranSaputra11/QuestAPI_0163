@@ -57,8 +57,10 @@ fun EntrySiswaScreen(
             onSiswaValueChange = viewModel::updateUiState,
             onSaveClick = {
                 coroutineScope.launch {
-                    viewModel.addSiswa()
-                    navigateBack()
+                    val isSuccess = viewModel.addSiswa()
+                    if (isSuccess) {
+                        navigateBack()
+                    }
                 }
             },
             modifier = Modifier
