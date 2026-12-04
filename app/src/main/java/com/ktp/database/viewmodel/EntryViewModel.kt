@@ -5,6 +5,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import com.ktp.database.modeldata.DataSiswa
+import com.ktp.database.modeldata.DetailSiswa
+import com.ktp.database.modeldata.UIStateSiswa
+import com.ktp.database.modeldata.toDataSiswa
 import com.ktp.database.repositori.RepositoryDataSiswa
 import retrofit2.HttpException
 import retrofit2.Response
@@ -59,35 +62,3 @@ class EntryViewModel(private val repositoryDataSiswa: RepositoryDataSiswa) : Vie
         }
     }
 }
-
-data class UIStateSiswa(
-    val detailSiswa: DetailSiswa = DetailSiswa(),
-    val isEntryValid: Boolean = false
-)
-
-data class DetailSiswa(
-    val id: Int = 0,
-    val nama: String = "",
-    val alamat: String = "",
-    val telpon: String = "",
-)
-
-fun DetailSiswa.toDataSiswa(): DataSiswa = DataSiswa(
-    id = id,
-    nama = nama,
-    alamat = alamat,
-    telpon = telpon
-)
-
-fun DataSiswa.toUiStateSiswa(isEntryValid: Boolean = false): UIStateSiswa =
-    UIStateSiswa(
-        detailSiswa = this.toDetailSiswa(),
-        isEntryValid = isEntryValid
-    )
-
-fun DataSiswa.toDetailSiswa(): DetailSiswa = DetailSiswa(
-    id = id,
-    nama = nama,
-    alamat = alamat,
-    telpon = telpon
-)
