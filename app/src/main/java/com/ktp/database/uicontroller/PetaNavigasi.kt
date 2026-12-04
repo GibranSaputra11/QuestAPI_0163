@@ -13,6 +13,7 @@ import com.ktp.database.uicontroller.route.DestinasiEdit
 import com.ktp.database.uicontroller.route.DestinasiEntry
 import com.ktp.database.uicontroller.route.DestinasiHome
 import com.ktp.database.view.DetailSiswaScreen
+import com.ktp.database.view.EditSiswaScreen
 import com.ktp.database.view.EntrySiswaScreen
 import com.ktp.database.view.HomeScreen
 
@@ -58,6 +59,17 @@ fun HostNavigasi(
                     navController.navigate("${DestinasiEdit.route}/$it")
                 },
                 navigateBack = { navController.navigate(DestinasiHome.route) }
+            )
+        }
+        composable(
+            route = DestinasiEdit.routeWithArgs,
+            arguments = listOf(navArgument(DestinasiEdit.itemIdArg) {
+                type = NavType.IntType
+            })
+        ) {
+            EditSiswaScreen(
+                navigateBack = { navController.navigate(DestinasiHome.route) },
+                onNavigateUp = { navController.navigateUp() }
             )
         }
     }
