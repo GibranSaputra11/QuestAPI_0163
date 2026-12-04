@@ -6,6 +6,9 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.ktp.database.modeldata.DetailSiswa
+import com.ktp.database.modeldata.UIStateSiswa
+import com.ktp.database.modeldata.toDataSiswa
 import com.ktp.database.modeldata.toUiStateSiswa
 import com.ktp.database.repositori.RepositoryDataSiswa
 import com.ktp.database.uicontroller.route.DestinasiEdit
