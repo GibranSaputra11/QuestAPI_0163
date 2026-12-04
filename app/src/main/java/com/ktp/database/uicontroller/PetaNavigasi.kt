@@ -3,12 +3,16 @@ package com.ktp.database.uicontroller
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import com.ktp.database.uicontroller.route.DestinasiDetail
+import com.ktp.database.uicontroller.route.DestinasiEdit
 import com.ktp.database.uicontroller.route.DestinasiEntry
 import com.ktp.database.uicontroller.route.DestinasiHome
+import com.ktp.database.view.DetailSiswaScreen
 import com.ktp.database.view.EntrySiswaScreen
 import com.ktp.database.view.HomeScreen
 
@@ -40,6 +44,19 @@ fun HostNavigasi(
         }
         composable(DestinasiEntry.route) {
             EntrySiswaScreen(
+                navigateBack = { navController.navigate(DestinasiHome.route) }
+            )
+        }
+        composable(
+            route = DestinasiDetail.routeWithArgs,
+            arguments = listOf(navArgument(DestinasiDetail.itemIdArg) {
+                type = NavType.IntType
+            })
+        ) {
+            DetailSiswaScreen(
+                navigateToEditItem = {
+                    navController.navigate("${DestinasiEdit.route}/$it")
+                },
                 navigateBack = { navController.navigate(DestinasiHome.route) }
             )
         }
