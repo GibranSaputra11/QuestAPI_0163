@@ -1,6 +1,5 @@
 package com.ktp.database.modeldata
 
-import com.ktp.database.viewmodel.UIStateSiswa
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -11,7 +10,7 @@ data class DataSiswa(
     val telpon: String
 )
 
-data class UISTateSiswa(
+data class UIStateSiswa(
     val detailSiswa: DetailSiswa = DetailSiswa(),
     val isEntryValid: Boolean = false
 )
@@ -22,6 +21,7 @@ data class DetailSiswa(
     val alamat: String = "",
     val telpon: String = "",
 )
+
 fun DetailSiswa.toDataSiswa(): DataSiswa = DataSiswa(
     id = id,
     nama = nama,
